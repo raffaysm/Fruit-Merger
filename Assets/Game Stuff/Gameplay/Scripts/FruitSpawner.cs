@@ -30,25 +30,14 @@ public class FruitSpawner : MonoBehaviour
     #endregion
 
     #region Spawning
-
-    private void Update()
+    public void MoveTo(float screenX)
     {
-        // holding: move the spawner
-        if (Input.GetMouseButton(0))
-        {
-            Vector3 pos = fruitSpawnPoint.position;
-            pos.x = Mathf.Clamp(Camera.main.ScreenToWorldPoint(Input.mousePosition).x, minX, maxX);
-            fruitSpawnPoint.position = pos;
+        Vector3 pos = fruitSpawnPoint.position;
+        pos.x = Mathf.Clamp(Camera.main.ScreenToWorldPoint(new Vector3(screenX, 0f)).x, minX, maxX);
+        fruitSpawnPoint.position = pos;
 
-            if (currentFruit != null)
-                currentFruit.transform.position = pos;
-        }
-
-        // released: drop
-        if (Input.GetMouseButtonUp(0))
-        {
-            DropFruit();
-        }
+        if (currentFruit != null)
+            currentFruit.transform.position = pos;
     }
     public GameObject SpawnRandomFruit()
     {

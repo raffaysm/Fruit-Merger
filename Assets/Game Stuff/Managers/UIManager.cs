@@ -1,16 +1,74 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
+
+public enum Menu
+{
+    Splash,
+    Title,
+    Settings,
+    Hud
+}
 
 public class UIManager : MonoBehaviour
 {
-    void Start()
+    #region Fields
+
+    public static UIManager ui;
+
+    [SerializeField] private GameObject[] menuPrefabs;
+
+    private readonly List<GameObject> openMenus = new List<GameObject>();
+
+    #endregion
+
+    #region Unity Methods
+
+    private void Awake()
     {
-        
+        ui = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-
+        Open(Menu.Splash);
     }
+
+    #endregion
+
+    #region Public Methods
+    public void TitleScreen()
+    {
+        CloseAllMenus();
+        Open(Menu.Title);
+    }
+    public void Play()
+    {
+        CloseAllMenus();
+        Open(Menu.Hud);
+    }
+
+    public void Open(Menu menu)
+    {
+        GameObject spawnedMenu = Instantiate(menuPrefabs[(int)menu]);
+        openMenus.Add(spawnedMenu);
+    }
+    public void CloseCurrentMenu()
+    {
+        if (openMenus.Count == 0) return;
+
+        int last = openMenus.Count - 1;
+        Destroy(openMenus[last]);
+        openMenus.RemoveAt(last);
+    }
+    public void CloseAllMenus()
+    {
+        for (int i = 0; i < openMenus.Count; i++)
+        {
+            Destroy(openMenus[i]);
+        }
+
+        openMenus.Clear();
+    }
+
+    #endregion
 }
