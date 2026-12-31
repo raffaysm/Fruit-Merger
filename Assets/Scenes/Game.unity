@@ -802,6 +802,9 @@ MonoBehaviour:
   - {fileID: 5844859445411813027, guid: bfe2bf474ec16074998c116760f241e2, type: 3}
   - {fileID: 2702732551799116257, guid: 3f39017d92747034ca59dba9f4439576, type: 3}
   - {fileID: 2945769222727444130, guid: 180183de265bc11478b06eb72adfaee4, type: 3}
+  - {fileID: 1160375430516738171, guid: d5f7a462bd7d6234ba7982fbce76fe28, type: 3}
+  - {fileID: 343771770448840645, guid: 5e3dc84d6150dc74dbd3b09e9a16fcc6, type: 3}
+  - {fileID: 4337372273312872212, guid: 86ae1454bfe971640b40a4b2cb3512fe, type: 3}
   - {fileID: 9178909114989270932, guid: ba2bdbe0f3e54974ca5f1dd3c74dd8f2, type: 3}
   - {fileID: 7428432007818579821, guid: a234244668b7513479a008c64cb01904, type: 3}
   - {fileID: 3202569356719115374, guid: baf4f470a9a9d4444af2dcd6d4a48849, type: 3}
@@ -1306,8 +1309,8 @@ MonoBehaviour:
   backgroundMusic: {fileID: 1196369660}
   soundEffects: {fileID: 276914795}
   bg1: {fileID: 8300000, guid: 26335ef8381ea1c449597426f24b69ae, type: 3}
-  button: {fileID: 0}
   win1: {fileID: 0}
+  button: {fileID: 8300000, guid: 011338720870c2f4dbf04e6186152104, type: 3}
   merge: {fileID: 8300000, guid: 42e51f604a9b472418924c12eb126ae5, type: 3}
   fail: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

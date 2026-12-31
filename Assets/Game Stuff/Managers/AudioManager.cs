@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-//using Voodoo.Utils;
+using Voodoo.Utils;
 
 public class AudioManager : MonoBehaviour
 {
@@ -15,8 +15,8 @@ public class AudioManager : MonoBehaviour
 
     [Header("AudioClips")]
     [SerializeField] private AudioClip bg1 = null; 
-    [SerializeField] private AudioClip button = null;
     [SerializeField] private AudioClip win1 = null;
+    [SerializeField] private AudioClip button = null;
     [SerializeField] private AudioClip merge = null;
     [SerializeField] private AudioClip fail = null;
 
@@ -25,25 +25,17 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if (am != null && am != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         am = this;
-        DontDestroyOnLoad(gameObject);
 
         backgroundMusic.mute = !IsBgmOn;
         soundEffects.mute = !IsSfxOn;
     }
-
-    private void OnDestroy()
+    private void Start()
     {
-        if (am == this)
-        {
-            am = null;
-        }
+        foreach (Button b in FindObjectsOfType<Button>(true)) // buttons already in the scene
+            Register(b);
+
+        BGM();
     }
     private void PlayBGM(AudioClip clip)
     {
@@ -53,7 +45,10 @@ public class AudioManager : MonoBehaviour
         backgroundMusic.loop = true;
         backgroundMusic.Play();
     }
-
+    public void BGM()
+    {
+        PlayBGM(bg1);
+    }
     public void SetBgm(bool on)
     {
         backgroundMusic.mute = !on;
@@ -83,25 +78,26 @@ public class AudioManager : MonoBehaviour
     }
     public void Merge()
     {
-        soundEffects.PlayOneShot(merge);
+        soundEffects.PlayOneShot(merge, 0.5f);
     }
 
     public void ButtonClick()
     {
         soundEffects.PlayOneShot(button);
-        //HapticsManager.Play(HapticTypes.LightImpact);
+        HapticsManager.Play(HapticTypes.LightImpact);
     }
 
-    //public void RegisterButtons(GameObject root)
-    //{
-    //    foreach (Button b in root.GetComponentsInChildren<Button>(true))
-    //    {
-    //        if (UIManager.ui != null && b == UIManager.ui.throwButton) continue;
-    //        b.onClick.AddListener(ButtonClick);
-    //    }
-    //}
-    public void BGM()
+    public void RegisterButtons(GameObject root)
     {
-        PlayBGM(bg1);
+        foreach (Button b in root.GetComponentsInChildren<Button>(true))
+            Register(b);
     }
+    private void Register(Button b)
+    {
+        if (!b.CompareTag("Button")) return;
+
+        b.onClick.RemoveListener(ButtonClick);
+        b.onClick.AddListener(ButtonClick);
+    }
+
 }

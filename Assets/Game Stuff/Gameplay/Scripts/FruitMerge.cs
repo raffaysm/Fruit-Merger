@@ -1,6 +1,6 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
+using UnityEngine;
+using Voodoo.Utils;
 
 public class FruitMerge : MonoBehaviour
 {
@@ -26,6 +26,7 @@ public class FruitMerge : MonoBehaviour
         Vector3 middle = (transform.position + other.transform.position) / 2f;
         FindFirstObjectByType<FruitSpawner>().SpawnMerged(index + 1, middle);
         AudioManager.am.Merge();
+        HapticsManager.Play(HapticTypes.HeavyImpact);
         GameManager.gm.UpdateScore(mergeScore);
         Destroy(other.gameObject);
         Destroy(gameObject);

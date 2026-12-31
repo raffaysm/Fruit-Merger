@@ -474,7 +474,7 @@ GameObject:
   - component: {fileID: 7057777662603756116}
   m_Layer: 5
   m_Name: Price
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -823,7 +823,7 @@ GameObject:
   - component: {fileID: 6537856816082187420}
   m_Layer: 5
   m_Name: Close
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -929,8 +929,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 7223821062026549785}
+        m_TargetAssemblyTypeName: RemoveAds, Assembly-CSharp
         m_MethodName: Close
         m_Mode: 1
         m_Arguments:

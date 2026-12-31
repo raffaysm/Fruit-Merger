@@ -1752,7 +1752,7 @@ GameObject:
   - component: {fileID: 5945413078378961055}
   m_Layer: 5
   m_Name: Powerups
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4177,7 +4177,7 @@ GameObject:
   - component: {fileID: 639268286362620782}
   m_Layer: 5
   m_Name: Coins
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6558,7 +6558,7 @@ GameObject:
   - component: {fileID: 4067698685245301084}
   m_Layer: 5
   m_Name: Skins
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

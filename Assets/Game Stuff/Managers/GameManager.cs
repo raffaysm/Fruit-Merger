@@ -13,10 +13,6 @@ public class GameManager : MonoBehaviour
     {
         gm = this;
     }
-    private void Start()
-    {
-        HudController.hud.UpdateScore(0);
-    }
     public void UpdateScore(int mergeScore)
     {
         totalScore += mergeScore;

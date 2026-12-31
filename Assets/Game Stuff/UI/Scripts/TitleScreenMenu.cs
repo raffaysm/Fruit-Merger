@@ -14,5 +14,16 @@ public class TitleScreenMenu : MonoBehaviour
     {
         UIManager.ui.Open(Menu.Shop);
     }
-    
+    public void RaceMode()
+    {
+        UIManager.ui.Open(Menu.RaceMode);
+    }
+    public void Multiplayer()
+    {
+        UIManager.ui.Open(Menu.Multiplayer);
+    }
+    public void FruitMart()
+    {
+        UIManager.ui.Open(Menu.FruitMart);
+    }
 }

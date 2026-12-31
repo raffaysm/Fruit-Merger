@@ -43,8 +43,6 @@ public class SplashMenu : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("[Splash] wall time " + (Time.realtimeSinceStartup - wallStart) + "s, frames " + frames);
-
         SetProgress(1f);
         yield return null;
         UIManager.ui.TitleScreen();

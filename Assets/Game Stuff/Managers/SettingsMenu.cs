@@ -21,7 +21,7 @@ public class SettingsMenu : MonoBehaviour
         sfxButton.onClick.AddListener(ToggleSfx);
         hapticsButton.onClick.AddListener(ToggleHaptics);
         darkModeButton.onClick.AddListener(ToggleDarkMode);
-        Refresh(); 
+        Refresh();
     }
 
     private void ToggleBgm()

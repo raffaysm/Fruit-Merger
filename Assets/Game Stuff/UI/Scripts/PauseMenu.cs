@@ -15,5 +15,6 @@ public class PauseMenu : MonoBehaviour
     {
         UIManager.ui.CloseAllMenus();
         UIManager.ui.Open(Menu.Title);
+        Time.timeScale = 1f;
     }
 }

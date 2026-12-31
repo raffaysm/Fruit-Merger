@@ -7,6 +7,9 @@ public enum Menu
     Title,
     Settings,
     Shop,
+    RaceMode,
+    Multiplayer,
+    FruitMart,
     Hud,
     Tutorial,
     RemoveAds,
@@ -56,6 +59,7 @@ public class UIManager : MonoBehaviour
     {
         GameObject spawnedMenu = Instantiate(menuPrefabs[(int)menu]);
         openMenus.Add(spawnedMenu);
+        AudioManager.am.RegisterButtons(spawnedMenu);
     }
     public void CloseCurrentMenu()
     {

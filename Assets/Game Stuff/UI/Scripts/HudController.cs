@@ -14,9 +14,10 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
 
     void Awake()
     {
-        spawner = FindFirstObjectByType<FruitSpawner>();
         hud = this;
+        spawner = FindFirstObjectByType<FruitSpawner>();
         click.onClick.AddListener(Tap);
+        UpdateScore(0);
     }
     private void Tap()
     {
