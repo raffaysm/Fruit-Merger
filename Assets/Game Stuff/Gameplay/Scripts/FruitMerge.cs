@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
 
 public class FruitMerge : MonoBehaviour
 {
-    public int index = 0; // 1 to 11
-
+    public int index = 0;
+    public int mergeScore = 0;
     private bool merged = false;
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -25,6 +26,7 @@ public class FruitMerge : MonoBehaviour
         Vector3 middle = (transform.position + other.transform.position) / 2f;
         FindFirstObjectByType<FruitSpawner>().SpawnMerged(index + 1, middle);
         AudioManager.am.Merge();
+        GameManager.gm.UpdateScore(mergeScore);
         Destroy(other.gameObject);
         Destroy(gameObject);
     }

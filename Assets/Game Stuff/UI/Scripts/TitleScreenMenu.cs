@@ -10,4 +10,9 @@ public class TitleScreenMenu : MonoBehaviour
     {
         UIManager.ui.Open(Menu.Settings);
     }
+    public void Shop()
+    {
+        UIManager.ui.Open(Menu.Shop);
+    }
+    
 }

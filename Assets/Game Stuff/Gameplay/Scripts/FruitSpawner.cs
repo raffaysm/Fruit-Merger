@@ -47,7 +47,7 @@ public class FruitSpawner : MonoBehaviour
         }
 
         int randomFruitIndex = Random.Range(0, SpawnableCount);
-        currentFruit = Instantiate(GameManager.Instance.fruitPrefabs[randomFruitIndex], fruitSpawnPoint.position, fruitSpawnPoint.rotation, spawnedFruitsParent);
+        currentFruit = Instantiate(GameManager.gm.fruitPrefabs[randomFruitIndex], fruitSpawnPoint.position, fruitSpawnPoint.rotation, spawnedFruitsParent);
         currentFruitRigidbody = currentFruit.GetComponent<Rigidbody2D>();
 
         return currentFruit;
@@ -75,7 +75,7 @@ public class FruitSpawner : MonoBehaviour
     public void SpawnMerged(int index, Vector3 position)
     {
         // arrays start at 0, so fruit 1 is element 0
-        GameObject fruit = Instantiate(GameManager.Instance.fruitPrefabs[index], position, Quaternion.identity, spawnedFruitsParent);
+        GameObject fruit = Instantiate(GameManager.gm.fruitPrefabs[index], position, Quaternion.identity, spawnedFruitsParent);
         fruit.GetComponent<Rigidbody2D>().gravityScale = 1f;
     }
 

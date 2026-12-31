@@ -6,16 +6,21 @@ public enum Menu
     Splash,
     Title,
     Settings,
-    Hud
+    Shop,
+    Hud,
+    Tutorial,
+    RemoveAds,
+    Pause,
+    LevelComplete
 }
 
 public class UIManager : MonoBehaviour
 {
     #region Fields
 
-    public static UIManager ui;
+    public static UIManager ui = null;
 
-    [SerializeField] private GameObject[] menuPrefabs;
+    [SerializeField] private GameObject[] menuPrefabs = null;
 
     private readonly List<GameObject> openMenus = new List<GameObject>();
 
