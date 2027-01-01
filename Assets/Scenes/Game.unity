@@ -883,6 +883,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1529166405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529166407}
+  - component: {fileID: 1529166406}
+  m_Layer: 0
+  m_Name: AdsController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1529166406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529166405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19268e4ffbdff4dcba6cd9fbca2d477e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdController
+  isSmartBanner: 0
+  isAdaptiveBanner: 0
+  showBannerOnIntialization: 1
+  shouldHaveBannerBg: 0
+  bannerPosition: 7
+  NativeBannerPos: 0
+  AdmobInterstitialBackFillToInter: 0
+  shouldResetIntersititialTimeOnReward: 0
+  MaxInterstitialBackFill: 0
+  AdmobRewardedBackFillToReward: 0
+  AdmobInterstitialBackFillToReward: 0
+  loadAndShowRewardSystem: 0
+  callAdmobOnly: 0
+  dontDestroyOnLoad: 1
+  isSdkInitialized: 0
+  mRecRetryAttempt: 0
+  interstitialRetryAttempt: 0
+  iapInstance: {fileID: 0}
+  adaptersUsed:
+  - BidMachine
+  - DT Exchange
+  - Google Ad Manager
+  - Google AdMob
+  - InMobi
+  - Mintegral
+  - Pangle
+  - Unity Ads
+--- !u!4 &1529166407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529166405}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.47688, y: 1.79712, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1616647895
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,6 +998,7 @@ MonoBehaviour:
   - {fileID: 7627624969540037256, guid: 2afda71b90a32f746b8a01b7be8de237, type: 3}
   - {fileID: 1843563661168203401, guid: 8b1fa3829989ff54aa5c8847ad3ddbb3, type: 3}
   - {fileID: 3077833967875653961, guid: a05c0de844af87a42a141c4ef80cd275, type: 3}
+  adControllerPrefab: {fileID: 0}
 --- !u!4 &1616647897
 Transform:
   m_ObjectHideFlags: 0
@@ -1443,3 +1515,4 @@ SceneRoots:
   - {fileID: 593158118}
   - {fileID: 1442634113}
   - {fileID: 23518228}
+  - {fileID: 1529166407}

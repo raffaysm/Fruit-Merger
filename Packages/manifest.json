@@ -1,5 +1,32 @@
 {
   "dependencies": {
+    "com.applovin.mediation.adapters.bidmachine.android": "3080100.0.0",
+    "com.applovin.mediation.adapters.bidmachine.ios": "308030000.0.0",
+    "com.applovin.mediation.adapters.bytedance.android": "805000400.0.0",
+    "com.applovin.mediation.adapters.bytedance.ios": "805000800.0.0",
+    "com.applovin.mediation.adapters.fyber.android": "8050200.0.0",
+    "com.applovin.mediation.adapters.fyber.ios": "8050400.0.0",
+    "com.applovin.mediation.adapters.google.android": "25060000.0.0",
+    "com.applovin.mediation.adapters.google.ios": "13130000.0.0",
+    "com.applovin.mediation.adapters.googleadmanager.android": "25060000.0.0",
+    "com.applovin.mediation.adapters.googleadmanager.ios": "13130000.0.0",
+    "com.applovin.mediation.adapters.inmobi.android": "11060000.0.0",
+    "com.applovin.mediation.adapters.inmobi.ios": "11060000.0.0",
+    "com.applovin.mediation.adapters.mintegral.android": "17024100.0.0",
+    "com.applovin.mediation.adapters.mintegral.ios": "802000000.0.0",
+    "com.applovin.mediation.adapters.unityads.android": "4220000.0.0",
+    "com.applovin.mediation.adapters.unityads.ios": "4220000.0.0",
+    "com.applovin.mediation.ads": "9.7.1",
+    "com.google.android.appbundle": "file:Custom/com.google.android.appbundle.tgz",
+    "com.google.external-dependency-manager": "file:Custom/com.google.external-dependency-manager.tgz",
+    "com.google.firebase.analytics": "file:Custom/com.google.firebase.analytics.tgz",
+    "com.google.firebase.app": "file:Custom/com.google.firebase.app.tgz",
+    "com.google.firebase.crashlytics": "file:Custom/com.google.firebase.crashlytics.tgz",
+    "com.google.firebase.messaging": "file:Custom/com.google.firebase.messaging.tgz",
+    "com.google.firebase.remote-config": "file:Custom/com.google.firebase.remote-config.tgz",
+    "com.google.play.common": "file:Custom/com.google.play.common.tgz",
+    "com.google.play.core": "file:Custom/com.google.play.core.tgz",
+    "com.google.play.review": "file:Custom/com.google.play.review.tgz",
     "com.unity.2d.animation": "13.0.5",
     "com.unity.2d.aseprite": "3.0.2",
     "com.unity.2d.psdimporter": "12.0.2",
@@ -10,10 +37,11 @@
     "com.unity.2d.tooling": "1.0.3",
     "com.unity.collab-proxy": "2.12.4",
     "com.unity.device-simulator.devices": "1.0.1",
+    "com.unity.editorcoroutines": "1.1.0",
+    "com.unity.external-dependency-manager": "2.1.1",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.ide.visualstudio": "2.0.26",
     "com.unity.inputsystem": "1.20.0",
-    "com.unity.multiplayer.center": "1.0.1",
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.12",
@@ -53,5 +81,23 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  }
+  },
+  "scopedRegistries": [
+    {
+      "name": "AppLovin MAX Unity",
+      "url": "https://unity.packages.applovin.com/",
+      "scopes": [
+        "com.applovin.mediation.ads",
+        "com.applovin.mediation.adapters",
+        "com.applovin.mediation.dsp"
+      ]
+    },
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google.external-dependency-manager"
+      ]
+    }
+  ]
 }

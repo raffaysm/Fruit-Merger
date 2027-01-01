@@ -39,4 +39,8 @@ public class ShopMenu : MonoBehaviour
     {
         UIManager.ui.CloseCurrentMenu();
     }
+    public void PlayAd()
+    {
+        UIManager.ui.ShowInterstitialAd();
+    }
 }
