@@ -9,7 +9,8 @@ public class PauseMenu : MonoBehaviour
     }
     public void Restart()
     {
-        GameManager.gm.RestartGame();
+        UIManager.ui.CloseCurrentMenu();
+        FindFirstObjectByType<FruitSpawner>().RestartGame();
     }
     public void Home()
     {

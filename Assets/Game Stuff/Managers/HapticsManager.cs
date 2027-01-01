@@ -5,9 +5,9 @@ public static class HapticsManager
 {
     private const string Key = "HapticsOn";
 
-    private static bool isOn = PlayerPrefs.GetInt(Key, 1) == 1;
+    private static bool? isOn;
 
-    public static bool IsOn => isOn;
+    public static bool IsOn => isOn ??= PlayerPrefs.GetInt(Key, 1) == 1;
 
     public static void Set(bool on)
     {
@@ -18,7 +18,7 @@ public static class HapticsManager
 
     public static void Play(HapticTypes type)
     {
-        if (!isOn) return;
+        if (!IsOn) return;
         Vibrations.Haptic(type);
     }
 }

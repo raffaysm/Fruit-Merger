@@ -13,36 +13,33 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Sprite onSprite;
     [SerializeField] private Sprite offSprite;
 
-    private bool haptics = true;
     private bool darkMode = true;
+    private bool darkModeIsOn = true;
     private void Start()
     {
-        bgmButton.onClick.AddListener(ToggleBgm);
-        sfxButton.onClick.AddListener(ToggleSfx);
-        hapticsButton.onClick.AddListener(ToggleHaptics);
-        darkModeButton.onClick.AddListener(ToggleDarkMode);
         Refresh();
     }
 
-    private void ToggleBgm()
+    public void ToggleBgm()
     {
         AudioManager.am.SetBgm(!AudioManager.am.IsBgmOn);
         Refresh();
     }
 
-    private void ToggleSfx()
+    public void ToggleSfx()
     {
         AudioManager.am.SetSfx(!AudioManager.am.IsSfxOn);
         Refresh();
     }
-    private void ToggleHaptics()
+    public void ToggleHaptics()
     {
-        haptics = !haptics;
+        HapticsManager.Set(!HapticsManager.IsOn);
         Refresh();
     }
-    private void ToggleDarkMode()
+    public void ToggleDarkMode()
     {
-        darkMode = !darkMode;
+        darkMode = !darkModeIsOn;
+        darkModeIsOn = !darkModeIsOn;
         Refresh();
     }
 
@@ -50,7 +47,7 @@ public class SettingsMenu : MonoBehaviour
     {
         bgmButton.image.sprite = AudioManager.am.IsBgmOn ? onSprite : offSprite;
         sfxButton.image.sprite = AudioManager.am.IsSfxOn ? onSprite : offSprite;
-        hapticsButton.image.sprite = haptics ? onSprite : offSprite;
+        hapticsButton.image.sprite = HapticsManager.IsOn ? onSprite : offSprite;
         darkModeButton.image.sprite = darkMode ? onSprite : offSprite;
     }
 

@@ -1,35 +1,37 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+[System.Serializable]
+public class FruitData { public int index; public float x, y, angle; }
+
+[System.Serializable]
+public class SaveData
+{
+    public int level, totalScore, scoreToNextLevel, heldIndex;
+    public float spawnX;
+    public List<FruitData> fruits = new List<FruitData>();
+}
 
 public class FruitSpawner : MonoBehaviour
 {
-    #region Fields
-
-    [Header("Fruit Spawn Configuration")] 
+    [Header("Fruit Spawn Configuration")]
     [SerializeField] private Transform fruitSpawnPoint = null;
     [SerializeField] private Transform spawnedFruitsParent = null;
-
     [SerializeField] private float minX = -2f;
     [SerializeField] private float maxX = 2f;
-    [SerializeField]
 
-    private const int SpawnableCount = 5;  
-    public FruitSpawner spawn;
+    private const int SpawnableCount = 5;
+    public const string SaveKey = "Save";
+
     private GameObject currentFruit = null;
     private Rigidbody2D currentFruitRigidbody = null;
-    public bool canDrop = true;
+    public static FruitSpawner spawner = null;
+    public Transform SpawnedFruitsParent => spawnedFruitsParent;
+    public GameObject CurrentFruit => currentFruit;
+    private void Awake() => spawner = this;
+    private void Start() => LoadGame();
 
-    #endregion
-
-    #region Unity Lifecycle
-
-    private void Start()
-    {
-        SpawnRandomFruit();
-    }
-    #endregion
-
-    #region Spawning
     public void MoveTo(float screenX)
     {
         Vector3 pos = fruitSpawnPoint.position;
@@ -39,45 +41,126 @@ public class FruitSpawner : MonoBehaviour
         if (currentFruit != null)
             currentFruit.transform.position = pos;
     }
-    public GameObject SpawnRandomFruit()
+
+    public void SpawnRandomFruit() => SpawnHeld(Random.Range(0, SpawnableCount) + 1);
+
+    private void SpawnHeld(int index)
     {
-        if (fruitSpawnPoint == null)
-        {
-            return null;
-        }
-
-        int randomFruitIndex = Random.Range(0, SpawnableCount);
-        currentFruit = Instantiate(GameManager.gm.fruitPrefabs[randomFruitIndex], fruitSpawnPoint.position, fruitSpawnPoint.rotation, spawnedFruitsParent);
+        currentFruit = Instantiate(GameManager.gm.fruitPrefabs[index - 1], fruitSpawnPoint.position, fruitSpawnPoint.rotation, spawnedFruitsParent);
         currentFruitRigidbody = currentFruit.GetComponent<Rigidbody2D>();
-
-        return currentFruit;
+        currentFruitRigidbody.simulated = false;
     }
 
     public void DropFruit()
     {
-        if (currentFruitRigidbody == null)
-        {
-            return;
-        }
-        canDrop = false;
-        StartCoroutine(EnableDrop());
-        currentFruitRigidbody.gravityScale = 1f;
+        if (currentFruitRigidbody == null) return;
 
+        currentFruitRigidbody.simulated = true;
+        currentFruitRigidbody.gravityScale = 1f;
         currentFruit = null;
         currentFruitRigidbody = null;
+
+        StartCoroutine(SpawnNext());
     }
-    IEnumerator EnableDrop()
+
+    private IEnumerator SpawnNext()
     {
         yield return new WaitForSeconds(2f);
         SpawnRandomFruit();
-        canDrop = true;
-    }
-    public void SpawnMerged(int index, Vector3 position)
-    {
-        // arrays start at 0, so fruit 1 is element 0
-        GameObject fruit = Instantiate(GameManager.gm.fruitPrefabs[index], position, Quaternion.identity, spawnedFruitsParent);
-        fruit.GetComponent<Rigidbody2D>().gravityScale = 1f;
     }
 
-    #endregion
+    public GameObject SpawnMerged(int index, Vector3 position)
+    {
+        if (index < 0 || index >= GameManager.gm.fruitPrefabs.Length)
+        {
+            Debug.LogError($"Bad fruit index: {index}");
+            return null;
+        }
+
+        GameObject fruit = Instantiate(GameManager.gm.fruitPrefabs[index], position, Quaternion.identity, spawnedFruitsParent);
+        fruit.GetComponent<Rigidbody2D>().gravityScale = 1f;
+        return fruit;
+    }
+
+    public void RestartGame()
+    {
+        StopAllCoroutines();
+        Time.timeScale = 1f;
+
+        foreach (Transform fruit in spawnedFruitsParent)
+        {
+            fruit.gameObject.SetActive(false);
+            Destroy(fruit.gameObject);
+        }
+
+        GameManager.gm.totalScore = 0;
+        GameManager.gm.RestartGame(); 
+
+        SpawnRandomFruit();
+        SaveGame();
+    }
+
+    private void SaveGame()
+    {
+        SaveData data = new SaveData
+        {
+            level = GameManager.gm.currentLevel,
+            totalScore = GameManager.gm.totalScore,
+            scoreToNextLevel = GameManager.gm.scoreToNextLevel,
+            spawnX = fruitSpawnPoint.position.x,
+            heldIndex = currentFruit != null ? currentFruit.GetComponent<FruitMerge>().index : 0
+        };
+
+        foreach (Transform t in spawnedFruitsParent)
+        {
+            if (!t.gameObject.activeSelf || t.gameObject == currentFruit) continue;
+
+            data.fruits.Add(new FruitData
+            {
+                index = t.GetComponent<FruitMerge>().index,
+                x = t.position.x,
+                y = t.position.y,
+                angle = t.eulerAngles.z
+            });
+        }
+
+        PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(data));
+        PlayerPrefs.Save();
+    }
+
+    private void LoadGame()
+    {
+        if (!PlayerPrefs.HasKey(SaveKey))
+        {
+            SpawnRandomFruit();
+            return;
+        }
+
+        SaveData data = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(SaveKey)); 
+
+        GameManager.gm.currentLevel = data.level;
+        GameManager.gm.nextLevel = data.level + 1;
+        GameManager.gm.totalScore = data.totalScore;
+        GameManager.gm.scoreToNextLevel = data.scoreToNextLevel;
+
+        foreach (FruitData f in data.fruits)
+        {
+            GameObject fruit = SpawnMerged(f.index, new Vector3(f.x, f.y));
+            if (fruit != null) fruit.transform.rotation = Quaternion.Euler(0, 0, f.angle);
+        }
+
+        Vector3 pos = fruitSpawnPoint.position;
+        pos.x = data.spawnX;
+        fruitSpawnPoint.position = pos;
+
+        if (data.heldIndex > 0) SpawnHeld(data.heldIndex);
+        else SpawnRandomFruit();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) SaveGame();
+    }
+
+    private void OnApplicationQuit() => SaveGame();
 }

@@ -9,21 +9,20 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     public TMP_Text scoreText = null;
     public TMP_Text currentLevelText = null;
     public TMP_Text nextLevelText = null;
+    [SerializeField] private Image scoreFill = null;
     public static HudController hud = null;
     private FruitSpawner spawner = null;
-
+    private bool upgradeMode = false;
+    private bool removeMode = false;
     void Awake()
     {
         hud = this;
         spawner = FindFirstObjectByType<FruitSpawner>();
         click.onClick.AddListener(Tap);
-        UpdateScore(0);
+        UpdateScore(GameManager.gm.totalScore);
+        UpdateLevel(GameManager.gm.currentLevel, GameManager.gm.nextLevel);
     }
-    private void Tap()
-    {
-        spawner.MoveTo(Input.mousePosition.x);
-        spawner.DropFruit();
-    }
+
     public void OnDrag(PointerEventData e)
     {
         if (StartedOnDropButton(e)) spawner.MoveTo(e.position.x);
@@ -35,11 +34,15 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     }
 
     private bool StartedOnDropButton(PointerEventData e) =>
-        e.pointerPressRaycast.gameObject.transform.IsChildOf(click.transform);
-    
+    !upgradeMode && !removeMode &&
+    e.pointerPressRaycast.gameObject.transform.IsChildOf(click.transform);
+
     public void UpdateScore(int totalScore)
     {
-        scoreText.text = totalScore.ToString();
+        int required = GameManager.gm.scoreToNextLevel;
+
+        scoreText.text = totalScore + " / " + required;
+        scoreFill.fillAmount = (float)totalScore / required;
     }
 
     public void UpdateLevel(int currentLevel, int nextLevel)
@@ -66,6 +69,65 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
         UIManager.ui.Open(Menu.Pause);
         Time.timeScale = 0f;
     }
+    public void RemoveSmallFruits()
+    {
+        foreach (Transform fruit in spawner.SpawnedFruitsParent)
+        {
+            if (fruit.gameObject == spawner.CurrentFruit) continue;
 
+            int index = fruit.GetComponent<FruitMerge>().index;
+
+            foreach (GameObject small in GameManager.gm.smallFruitPrefabs)
+            {
+                if (small.GetComponent<FruitMerge>().index == index)
+                {
+                    fruit.gameObject.SetActive(false);
+                    Destroy(fruit.gameObject);
+                    break;
+                }
+            }
+        }
+    }
+    public void UpgradeFruit()
+    {
+        upgradeMode = true;
+        removeMode = false;
+    }
+
+    public void RemoveSelectedFruit()
+    {
+        removeMode = true;
+        upgradeMode = false;
+    }
+
+    private void Tap()
+    {
+        if (upgradeMode || removeMode)
+        {
+            UseTool();
+            return;
+        }
+
+        spawner.MoveTo(Input.mousePosition.x);
+        spawner.DropFruit();
+    }
+
+    private void UseTool()
+    {
+        Collider2D hit = Physics2D.OverlapPoint(Camera.main.ScreenToWorldPoint(Input.mousePosition));
+        if (hit == null || !hit.TryGetComponent(out FruitMerge fruit)) return;
+
+        if (upgradeMode)
+        {
+            if (fruit.index >= GameManager.gm.fruitPrefabs.Length - 1) return; // already biggest
+            spawner.SpawnMerged(fruit.index + 1, fruit.transform.position);
+        }
+
+        fruit.gameObject.SetActive(false);
+        Destroy(fruit.gameObject);
+
+        upgradeMode = false;
+        removeMode = false;
+    }
     #endregion
 }

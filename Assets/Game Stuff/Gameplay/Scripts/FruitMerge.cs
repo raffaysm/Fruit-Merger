@@ -13,18 +13,21 @@ public class FruitMerge : MonoBehaviour
         FruitMerge other = collision.gameObject.GetComponent<FruitMerge>();
 
         if (other == null || other.index != index) return;
-        if (merged || other.merged || index >= 11) return;
+        if (merged || other.merged || index >= GameManager.gm.fruitPrefabs.Length) return;
 
         merged = true;
         other.merged = true;
         StartCoroutine(Merge(other));
     }
+
     private IEnumerator Merge(FruitMerge other)
     {
         yield return new WaitForSeconds(0.05f);
 
+        if (other == null) yield break;
+
         Vector3 middle = (transform.position + other.transform.position) / 2f;
-        FindFirstObjectByType<FruitSpawner>().SpawnMerged(index + 1, middle);
+        FruitSpawner.spawner.SpawnMerged(index + 1, middle);
         AudioManager.am.Merge();
         HapticsManager.Play(HapticTypes.HeavyImpact);
         GameManager.gm.UpdateScore(mergeScore);

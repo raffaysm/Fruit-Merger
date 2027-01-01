@@ -512,8 +512,6 @@ MonoBehaviour:
   spawnedFruitsParent: {fileID: 1442634113}
   minX: -2
   maxX: 2
-  spawn: {fileID: 593158119}
-  canDrop: 1
 --- !u!1 &1196369659
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,15 +673,20 @@ MonoBehaviour:
   fruitPrefabs:
   - {fileID: 2264334466701444314, guid: 6d324d6ce4b544041a84180904c10857, type: 3}
   - {fileID: 4510851939003321422, guid: 3aa3f5af904707a499de7a2f5fb6a4b3, type: 3}
-  - {fileID: 4143769254151088660, guid: b4422ce2fe8560c449bdbc1157aecde3, type: 3}
   - {fileID: 8742543107898041372, guid: 533531a644436db4a8345424145ac7b7, type: 3}
+  - {fileID: 4143769254151088660, guid: b4422ce2fe8560c449bdbc1157aecde3, type: 3}
   - {fileID: 2948666712840929196, guid: 82bf06e49e06111408a9696c86aace2a, type: 3}
-  - {fileID: 195433554308849585, guid: f344a676a2485f64d99c718c6b17ddb5, type: 3}
   - {fileID: 9222548929786039552, guid: 0db1f2c6ee099c6499fc35ea2f1f1620, type: 3}
-  - {fileID: 5658585453781383191, guid: 50bdf6d8502544b40913b60c74bbe7bd, type: 3}
-  - {fileID: 2946855528879588727, guid: ab9fd88bcdfb30c4ebdcfb652c07ce56, type: 3}
   - {fileID: 6949897961162716376, guid: 1f8b746e7f3d07b49bd8e81bb5703190, type: 3}
+  - {fileID: 2946855528879588727, guid: ab9fd88bcdfb30c4ebdcfb652c07ce56, type: 3}
+  - {fileID: 195433554308849585, guid: f344a676a2485f64d99c718c6b17ddb5, type: 3}
+  - {fileID: 5658585453781383191, guid: 50bdf6d8502544b40913b60c74bbe7bd, type: 3}
   - {fileID: 2184257989855031622, guid: c5bb1eafc14884941b58078cb38f3014, type: 3}
+  smallFruitPrefabs:
+  - {fileID: 2264334466701444314, guid: 6d324d6ce4b544041a84180904c10857, type: 3}
+  - {fileID: 4510851939003321422, guid: 3aa3f5af904707a499de7a2f5fb6a4b3, type: 3}
+  - {fileID: 8742543107898041372, guid: 533531a644436db4a8345424145ac7b7, type: 3}
+  - {fileID: 4143769254151088660, guid: b4422ce2fe8560c449bdbc1157aecde3, type: 3}
   currentLevel: 1
   nextLevel: 2
   totalScore: 0

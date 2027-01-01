@@ -4,6 +4,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager gm;
     public GameObject[] fruitPrefabs = null;
+    public GameObject[] smallFruitPrefabs = null;
     public int currentLevel = 1;
     public int nextLevel = 2;
     public int totalScore = 0;
@@ -13,30 +14,42 @@ public class GameManager : MonoBehaviour
     {
         gm = this;
     }
+
     public void UpdateScore(int mergeScore)
     {
         totalScore += mergeScore;
+
         if (totalScore >= scoreToNextLevel)
-        { 
             UpdateLevel();
-        }
-        HudController.hud.UpdateScore(totalScore);
+
+        if (HudController.hud != null)
+            HudController.hud.UpdateScore(totalScore);
     }
+
     public void UpdateLevel()
     {
-        UIManager.ui.Open(Menu.LevelComplete);
         currentLevel++;
         nextLevel = currentLevel + 1;
         scoreToNextLevel = (scoreToNextLevel * 2) + 150;
+        totalScore = 0;
+
+        if (HudController.hud != null)
+            HudController.hud.UpdateLevel(currentLevel, nextLevel);
+
+        UIManager.ui.Open(Menu.LevelComplete);
     }
 
     public void RestartGame()
     {
         currentLevel = 1;
-        nextLevel = currentLevel + 1;
+        nextLevel = 2;
+        totalScore = 0;
         scoreToNextLevel = 500;
-        HudController.hud.UpdateLevel(currentLevel, nextLevel);
-        HudController.hud.UpdateScore(0);
-    }
 
+        if (HudController.hud != null)
+        {
+            HudController.hud.UpdateLevel(currentLevel, nextLevel);
+            HudController.hud.UpdateScore(totalScore);
+        }
+    }
 }
