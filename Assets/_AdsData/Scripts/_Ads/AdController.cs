@@ -26,46 +26,45 @@ public class AdController : MonoBehaviour
 
     public enum AdType
     {
-        STATIC, INTERSTITIAL, REWARDED, REWARDED_INTERSTITIAL, NO_AD, OPEN_AD, OPEN_AD_MAX, INTERSTITIAL_LIMITED,INTERSTITIAL_ADMOB, REWARDED_INTERSTITIAL_ADMOB, STATIC_ADMOB, REWARD_ADMOB
+        STATIC, INTERSTITIAL, REWARDED, REWARDED_INTERSTITIAL, NO_AD, OPEN_AD, OPEN_AD_MAX, INTERSTITIAL_LIMITED, INTERSTITIAL_ADMOB, REWARDED_INTERSTITIAL_ADMOB, STATIC_ADMOB, REWARD_ADMOB
     }
 
 #if USE_MAX
     [Header("Banner")]
     public bool isSmartBanner;
-    private bool hasStarted;
     public bool isAdaptiveBanner = false;
-   public bool showBannerOnIntialization = false;
+    public bool showBannerOnIntialization = false;
     public bool shouldHaveBannerBg = false;
-   public MaxSdkBase.BannerPosition bannerPosition;
+    public MaxSdkBase.BannerPosition bannerPosition;
 
-   [Header("MREC")]
+    [Header("MREC")]
     public MaxSdkBase.AdViewPosition NativeBannerPos;
 
 
     [Header("INTERSTITIAL")]
-     public bool AdmobInterstitialBackFillToInter = false;
+    public bool AdmobInterstitialBackFillToInter = false;
 #if THREE_TIER_INTER
     [ReadOnly]  public int currentInterstitialTier = 0;
      private string currentInterId = "";
 #endif
-    
+
     [Header("REWARD")]
     public bool shouldResetIntersititialTimeOnReward = false;
     public bool MaxInterstitialBackFill = false;
-     public bool AdmobRewardedBackFillToReward = false;
-     public bool AdmobInterstitialBackFillToReward = false;
-  public bool loadAndShowRewardSystem = false;
-    
+    public bool AdmobRewardedBackFillToReward = false;
+    public bool AdmobInterstitialBackFillToReward = false;
+    public bool loadAndShowRewardSystem = false;
+
 #endif
     [Header("OTHER")]
-   public bool callAdmobOnly = false;
+    public bool callAdmobOnly = false;
 
- public bool dontDestroyOnLoad = true;
- [Header("INDICATORS")]
- [ReadOnly]   public bool isSdkInitialized = false;
- [ReadOnly]  private int bannerRetryAttempt;
- [ReadOnly]  public int mRecRetryAttempt;
- [ReadOnly]public int interstitialRetryAttempt;
+    public bool dontDestroyOnLoad = true;
+    [Header("INDICATORS")]
+    [ReadOnly] public bool isSdkInitialized = false;
+    [ReadOnly] private int bannerRetryAttempt;
+    [ReadOnly] public int mRecRetryAttempt;
+    [ReadOnly] public int interstitialRetryAttempt;
     private int rewardedRetryAttempt;
 
     private int staticAdCount = 0;
@@ -175,8 +174,8 @@ public class AdController : MonoBehaviour
         LoadAdapters();
     }
 
-    
-    [ReadOnly]  public List<string> adaptersUsed = new List<string>();
+
+    [ReadOnly] public List<string> adaptersUsed = new List<string>();
     public void LoadAdapters()
     {
 #if UNITY_EDITOR && USE_MAX
@@ -230,8 +229,7 @@ public class AdController : MonoBehaviour
     public void StartAdController()
     {
 
-        if (hasStarted) return;
-        hasStarted = true;
+
         Debug.Log("------ Start Ad Controller ----");// Validation Call Donot remove it
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
@@ -263,7 +261,7 @@ public class AdController : MonoBehaviour
             InitializeRewardedAds();
 
 #if USE_MAX && USE_MAX_OPENADS
-            if (FinzAdmobOpenAds.AppOpenAdLauncher.Instance == null||!(FinzAdmobOpenAds.AppOpenAdLauncher.Instance && FinzAdmobOpenAds.AppOpenAdLauncher.Instance.showShowOpenAdOnOpen))
+            if (FinzAdmobOpenAds.AppOpenAdLauncher.Instance == null || !(FinzAdmobOpenAds.AppOpenAdLauncher.Instance && FinzAdmobOpenAds.AppOpenAdLauncher.Instance.showShowOpenAdOnOpen))
             {
                 InitializeAppOpenAds();
             }
@@ -272,7 +270,7 @@ public class AdController : MonoBehaviour
             {
                 maxSdkInitializationAddition.Invoke();
             }
-            // MaxSdk.ShowMediationDebugger();
+            //MaxSdk.ShowMediationDebugger();
         };
 
         MaxSdk.SetSdkKey(AdsIds.SDKKey());
@@ -602,7 +600,7 @@ public class AdController : MonoBehaviour
     public void ShowAd(AdType type)
     {
 
-        if (type == AdType.INTERSTITIAL) LogInterstitialState();
+
         switch (type)
         {
             case AdType.STATIC:
@@ -741,7 +739,7 @@ public class AdController : MonoBehaviour
 
 
 
-         
+
             MaxSdk.CreateBanner(AdsIds.BannerAdUnitId(), bannerPosition);
             if (isAdaptiveBanner)
             {
@@ -796,7 +794,8 @@ public class AdController : MonoBehaviour
             isBannerAdisbeingLoaded = true;
             MaxSdk.LoadBanner(AdsIds.BannerAdUnitId());
         }
-        else {
+        else
+        {
             Debug.Log("-------- Load Banner ad call canceled Banner already in loading state --------");
         }
         //}
@@ -821,20 +820,20 @@ public class AdController : MonoBehaviour
     private void ToggleBannerVisibility(bool show)
     {
 
-//#if USE_MAX
-//        if (isBannerAdShowing)
-//        {
-//            if (show)
-//            {
-//                MaxSdk.ShowBanner(AdsIds.BannerAdUnitId());
-//            }
-//            else
-//            {
+        //#if USE_MAX
+        //        if (isBannerAdShowing)
+        //        {
+        //            if (show)
+        //            {
+        //                MaxSdk.ShowBanner(AdsIds.BannerAdUnitId());
+        //            }
+        //            else
+        //            {
 
-//                MaxSdk.HideBanner(AdsIds.BannerAdUnitId());
-//            }
-//        }
-//#endif
+        //                MaxSdk.HideBanner(AdsIds.BannerAdUnitId());
+        //            }
+        //        }
+        //#endif
     }
 
     public bool IsBannerAdAvailable()
@@ -881,7 +880,8 @@ public class AdController : MonoBehaviour
         {
             ShowBannerAd(BannerAdTypes.BANNER);
         }
-        else if (!isBannerAdShowing) {
+        else if (!isBannerAdShowing)
+        {
             HideBannerAd(BannerAdTypes.BANNER);
         }
 
@@ -894,7 +894,7 @@ public class AdController : MonoBehaviour
         // Banner ad failed to load. MAX will automatically try loading a new ad internally.
         Debug.Log("-------- Banner ad failed to load with error code: " + errorInfo.Code + " --------");
         isBannerAdisbeingLoaded = false;
-     
+
         bannerRetryAttempt++;
         double retryDelay = Math.Pow(2, Math.Min(6, bannerRetryAttempt));
         Invoke("LoadBanner", (float)retryDelay);
@@ -1007,21 +1007,21 @@ public class AdController : MonoBehaviour
 
     private void ToggleMRecVisibility(bool show)
     {
-//#if USE_MAX
-//        if (isMRECBannerAdShowing)
-//        {
-//            if (show)
-//            {
-//                // Debug.LogError(1);
-//                MaxSdk.ShowMRec(AdsIds.MRECBannerAdUnitId());
-//            }
-//            else
-//            {
-//                //  Debug.LogError(1);
-//                MaxSdk.HideMRec(AdsIds.MRECBannerAdUnitId());
-//            }
-//        }
-//#endif
+        //#if USE_MAX
+        //        if (isMRECBannerAdShowing)
+        //        {
+        //            if (show)
+        //            {
+        //                // Debug.LogError(1);
+        //                MaxSdk.ShowMRec(AdsIds.MRECBannerAdUnitId());
+        //            }
+        //            else
+        //            {
+        //                //  Debug.LogError(1);
+        //                MaxSdk.HideMRec(AdsIds.MRECBannerAdUnitId());
+        //            }
+        //        }
+        //#endif
     }
 
     public bool IsMRecBannerAdAvailable()
@@ -1057,10 +1057,11 @@ public class AdController : MonoBehaviour
             FinzAnalysisManager.Instance.AdAnalysis(BannerAdTypes.MREC_BANNER);
         Debug.Log("-------- MRec ad loaded --------");
         isMRECBannerAdisbeingLoaded = false;
-       
+
         mRecRetryAttempt = 0;
         NativeBannerLoadSuccessful();
-        if (!isMRECBannerAdShowing) {
+        if (!isMRECBannerAdShowing)
+        {
             HideBannerAd(BannerAdTypes.MREC_BANNER);
         }
     }
@@ -1071,7 +1072,7 @@ public class AdController : MonoBehaviour
         // MRec ad failed to load. MAX will automatically try loading a new ad internally.
         Debug.Log("-------- MRec ad failed to load with error code: " + errorInfo.Code + " --------");
         isMRECBannerAdisbeingLoaded = false;
-      
+
         mRecRetryAttempt++;
         double retryDelay = Math.Pow(2, Math.Min(6, mRecRetryAttempt));
         // Invoke("LoadMRec", (float)mRecRetryAttempt);
@@ -1135,7 +1136,7 @@ public class AdController : MonoBehaviour
 
     }
 
-     public void ShowAppLovinAppOpen()
+    public void ShowAppLovinAppOpen()
     {
         if (string.IsNullOrEmpty(AdsIds.AppOpenAdUnitId_MAX())) return; // no MAX App Open ad unit configured
 
@@ -1192,7 +1193,7 @@ public class AdController : MonoBehaviour
 #endif
     }
 
-       private void OnAppOpenLoadedEvent(string arg1, MaxSdkBase.AdInfo arg2)
+    private void OnAppOpenLoadedEvent(string arg1, MaxSdkBase.AdInfo arg2)
     {
         isAppOpenAdisbeingLoaded = false;
         if (FinzAdmobOpenAds.AppOpenAdLauncher.Instance && FinzAdmobOpenAds.AppOpenAdLauncher.Instance.showShowOpenAdOnOpen)
@@ -1362,9 +1363,9 @@ public class AdController : MonoBehaviour
 #endif
         }
 #endif
-        }
+    }
 
-        void ShowInterstitial()
+    void ShowInterstitial()
     {
 #if USE_MAX
 #if THREE_TIER_INTER
@@ -1389,14 +1390,14 @@ public class AdController : MonoBehaviour
                 FinzAnalysisManager.Instance.AdAnalysis(AdType.INTERSTITIAL);
             UpdateGame_Sounds_Banners(false);
             AdConstants.resumeFromAds = true;
-            
+
 #if THREE_TIER_INTER
             MaxSdk.ShowInterstitial(currentInterId);
-            #else
-                     MaxSdk.ShowInterstitial(AdsIds.InterstitialAdUnitId());
-            #endif
-            
-   
+#else
+            MaxSdk.ShowInterstitial(AdsIds.InterstitialAdUnitId());
+#endif
+
+
         }
         else
         {
@@ -1407,7 +1408,8 @@ public class AdController : MonoBehaviour
                 NoAdAvailable();
 
             }
-            else {
+            else
+            {
 #if USE_ADMOB_INTERSITITIAL_AD
                 if (AdmobInterstitialBackFillToInter&&AdmobAdController.Instance) {
                     AdmobAdController.Instance.showAd(AdType.INTERSTITIAL_ADMOB);
@@ -1421,14 +1423,14 @@ public class AdController : MonoBehaviour
 
         }
 #endif
-        
+
 
     }
 
     public bool IsInterstitialAdAvailable(bool shouldCheckForDelay = true)
     {
 #if USE_MAX
-        
+
 #if THREE_TIER_INTER
         if (shouldCheckForDelay)
         {
@@ -1439,21 +1441,22 @@ public class AdController : MonoBehaviour
             return !string.IsNullOrEmpty(currentInterId) && MaxSdk.IsInterstitialReady(currentInterId) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && isSdkInitialized;
 
         }
-        #else
-         if (shouldCheckForDelay)
+#else
+        if (shouldCheckForDelay)
         {
-            
+
             return !string.IsNullOrEmpty(AdsIds.InterstitialAdUnitId()) && MaxSdk.IsInterstitialReady(AdsIds.InterstitialAdUnitId()) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && isSdkInitialized && DateTime.Now >= currentTime_Interstitial.AddSeconds(AdConstants.adDelay);
         }
-        else {
+        else
+        {
             return !string.IsNullOrEmpty(AdsIds.InterstitialAdUnitId()) && MaxSdk.IsInterstitialReady(AdsIds.InterstitialAdUnitId()) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && isSdkInitialized;
 
         }
-        #endif
-        
-        
-        
-       
+#endif
+
+
+
+
 #else
         return false;
 
@@ -1463,17 +1466,17 @@ public class AdController : MonoBehaviour
     public bool IsInterstitialReadyToLoad()
     {
 #if USE_MAX
-        
+
 #if THREE_TIER_INTER
         return !string.IsNullOrEmpty(currentInterId) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && !isInterstitialAdisbeingLoaded && isSdkInitialized;
-        #else
-         return !string.IsNullOrEmpty(AdsIds.InterstitialAdUnitId()) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && !isInterstitialAdisbeingLoaded && isSdkInitialized;
-        #endif
-        
-        
-        
-        
-       
+#else
+        return !string.IsNullOrEmpty(AdsIds.InterstitialAdUnitId()) && AdConstants.shouldDisplayAds() && AdConstants.showInterstitialAd && !isInterstitialAdisbeingLoaded && isSdkInitialized;
+#endif
+
+
+
+
+
 #else
         return false;
 
@@ -1490,7 +1493,7 @@ public class AdController : MonoBehaviour
 #if THREE_TIER_INTER
         Debug.Log("-------- Interstitial Tier "+ currentInterstitialTier + " loaded --------");
 #else
-   Debug.Log("-------- Interstitial loaded --------");
+        Debug.Log("-------- Interstitial loaded --------");
 #endif
 
 
@@ -1503,7 +1506,7 @@ public class AdController : MonoBehaviour
     {
         isInterstitialAdisbeingLoaded = false;
         // Interstitial ad failed to load. We recommend retrying with exponentially higher delays up to a maximum delay (in this case 64 seconds).
-       
+
 
         //interstitialStatusText.text = "Load failed: " + errorInfo.Code + "\nRetrying in " + retryDelay + "s...";
 
@@ -1522,15 +1525,15 @@ public class AdController : MonoBehaviour
         updateInterstitialTierCount();
         
 #else
-    Debug.Log("-------- Interstitial failed to load with error code: " + errorInfo.Code + " --------");
-         interstitialRetryAttempt++;
+        Debug.Log("-------- Interstitial failed to load with error code: " + errorInfo.Code + " --------");
+        interstitialRetryAttempt++;
         double retryDelay = Math.Pow(2, Math.Min(6, interstitialRetryAttempt));
         Invoke("LoadInterstitial", (float)retryDelay);
 #endif
 
 
-      
-       
+
+
     }
 
     private void InterstitialFailedToDisplayEvent(string adUnitId, MaxSdkBase.ErrorInfo errorInfo, MaxSdkBase.AdInfo adInfo)
@@ -1542,7 +1545,7 @@ public class AdController : MonoBehaviour
 #if THREE_TIER_INTER
         Debug.Log("-------- Interstitial Tier " + currentInterstitialTier + "failed to display with error code: " + errorInfo.Code + " --------");
 #else
-   Debug.Log("-------- Interstitial failed to display with error code: " + errorInfo.Code + " --------");
+        Debug.Log("-------- Interstitial failed to display with error code: " + errorInfo.Code + " --------");
 #endif
 
 
@@ -1557,7 +1560,8 @@ public class AdController : MonoBehaviour
             NoAdAvailable();
 
         }
-        else {
+        else
+        {
 #if USE_ADMOB_INTERSITITIAL_AD
             if (AdmobInterstitialBackFillToInter&&AdmobAdController.Instance)
             {
@@ -1586,7 +1590,7 @@ public class AdController : MonoBehaviour
         currentInterstitialTier = 1;
         Debug.Log("-------- Interstitial Tier " + currentInterstitialTier + " dismissed --------");
 #else
-   Debug.Log("-------- Interstitial dismissed --------");
+        Debug.Log("-------- Interstitial dismissed --------");
 #endif
 
         ResetInterstitialTime(); // resetting time
@@ -1615,11 +1619,11 @@ public class AdController : MonoBehaviour
     }
 #endif
 
-#endregion
-        #region Rewarded Ad Methods
+    #endregion
+    #region Rewarded Ad Methods
 #if USE_MAX
 
-        private void InitializeRewardedAds()
+    private void InitializeRewardedAds()
     {
         if (IsRewardedAdReadyToLoad())
         {
@@ -1716,7 +1720,8 @@ public class AdController : MonoBehaviour
                 AdConstants.isMaxInterReward = true;
                 ShowAd(AdType.INTERSTITIAL);
             }
-            else if (AdmobInterstitialBackFillToReward) {
+            else if (AdmobInterstitialBackFillToReward)
+            {
 
 #if USE_ADMOB_INTERSITITIAL_AD
                 if (AdmobAdController.Instance) {
@@ -1734,7 +1739,7 @@ public class AdController : MonoBehaviour
                     AdmobAdController.Instance.showAd(AdType.REWARDED);
                 }
 #else
-NoAdAvailable();
+                NoAdAvailable();
 #endif
 
             }
@@ -1751,7 +1756,7 @@ NoAdAvailable();
 
         }
 #endif
-            }
+    }
 
 
     public bool IsRewardedAdAvailable()
@@ -1781,7 +1786,7 @@ NoAdAvailable();
         if (isInterstitialAdisbeingLoaded)
         {
             interstitialLoadTimer += Time.deltaTime;
-        
+
             // If 120 seconds have passed, force it to false
             if (interstitialLoadTimer >= TIMEOUT_SECONDS)
             {
@@ -1801,11 +1806,11 @@ NoAdAvailable();
         if (isRewardedAdisbeingLoaded)
         {
             rewardedLoadTimer += Time.deltaTime;
-        
+
             if (rewardedLoadTimer >= TIMEOUT_SECONDS)
             {
                 isRewardedAdisbeingLoaded = false;
-                rewardedLoadTimer = 0f; 
+                rewardedLoadTimer = 0f;
                 Debug.LogWarning("Rewarded ad load timed out. Forcing isRewardedAdisbeingLoaded to false.");
             }
         }
@@ -1829,7 +1834,7 @@ NoAdAvailable();
         if (loadAndShowRewardSystem)
         {
 
-       
+
             UpdateGame_Sounds_Banners(false);
             AdConstants.resumeFromAds = true;
             MaxSdk.ShowRewardedAd(AdsIds.RewardedAdUnitId());
@@ -1839,7 +1844,7 @@ NoAdAvailable();
     private void OnRewardedAdFailedEvent(string adUnitId, MaxSdkBase.ErrorInfo errorInfo)
     {
         // Rewarded ad failed to load. We recommend retrying with exponentially higher delays up to a maximum delay (in this case 64 seconds).
-       
+
         //rewardedStatusText.text = "Load failed: " + errorInfo.Code + "\nRetrying in " + retryDelay + "s...";
         Debug.Log("-------- Rewarded ad failed to load with error code: " + errorInfo.Code + " --------");
         isRewardedAdisbeingLoaded = false;
@@ -1883,7 +1888,7 @@ NoAdAvailable();
                 AdmobAdController.Instance.showAd(AdType.REWARDED);
             }
 #else
-NoAdAvailable();
+            NoAdAvailable();
 #endif
 
         }
@@ -1961,7 +1966,7 @@ NoAdAvailable();
 #endif
 
     #endregion
-    
+
 
     #region Paid Impression
 #if USE_MAX
@@ -2094,7 +2099,7 @@ NoAdAvailable();
 
     public void DecideForReward()
     {
-        Debug.Log("AdConstants.sawRewarded"+ AdConstants.sawRewarded);
+        Debug.Log("AdConstants.sawRewarded" + AdConstants.sawRewarded);
         if (AdConstants.sawRewarded)
         {
             // Debug.LogError(3 + "AdConstants.sawRewarded" + AdConstants.sawRewarded);
@@ -2238,26 +2243,7 @@ NoAdAvailable();
     }
     #endregion
 
-    private void LogInterstitialState()
-    {
-#if USE_MAX
-#if THREE_TIER_INTER
-    string id = currentInterId;
-#else
-        string id = AdsIds.InterstitialAdUnitId();
-#endif
-        bool loaded = !string.IsNullOrEmpty(id) && MaxSdk.IsInterstitialReady(id);
-        double wait = (currentTime_Interstitial.AddSeconds(AdConstants.adDelay) - DateTime.Now).TotalSeconds;
 
-        Debug.Log($"[INTER] sdkInit={isSdkInitialized}, id='{id}', loaded={loaded}, " +
-                  $"shouldDisplayAds={AdConstants.shouldDisplayAds()}, " +
-                  $"showInterstitialAd={AdConstants.showInterstitialAd}, " +
-                  $"secondsToWait={Math.Max(0, wait):F0}, callAdmobOnly={callAdmobOnly}, " +
-                  $"timeScale={Time.timeScale}");
-#else
-    Debug.LogWarning("[INTER] USE_MAX is not defined, so MAX ads are compiled out");
-#endif
-    }
 
 
 

@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: DefaultCompany
-  productName: fruit
+  productName: Fruit Merger
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -300,7 +300,14 @@ PlayerSettings:
   AndroidAppBundleSizeToValidate: 150
   AndroidReportGooglePlayAppDependencies: 1
   androidSymbolsSizeThreshold: 800
-  m_BuildTargetIcons: []
+  m_BuildTargetIcons:
+  - m_BuildTarget: 
+    m_Icons:
+    - serializedVersion: 2
+      m_Icon: {fileID: 2800000, guid: 35b202bb960094d4c9596b1138444c5c, type: 3}
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 0
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
@@ -688,7 +695,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: USE_REMOTE_CONFIG;USE_FIREBASE;USE_CRASHLYTICS;SHOW_NATIVE_RATE;USE_MAX;USE_MAX_OPENADS;UNITY_EDM_DISABLED;Admob_Ads;USE_ADMOB_PAID_EVENT;USE_ADMOB_OPEN_AD_8_5;USE_APPSFLYER_6_15
+    Android: USE_REMOTE_CONFIG;USE_FIREBASE;USE_CRASHLYTICS;SHOW_NATIVE_RATE;USE_MAX;USE_MAX_OPENADS;Admob_Ads;USE_ADMOB_PAID_EVENT;USE_ADMOB_OPEN_AD_8_5;USE_APPSFLYER_6_15
     Standalone: USE_REMOTE_CONFIG;USE_FIREBASE;USE_CRASHLYTICS;SHOW_NATIVE_RATE;USE_MAX;USE_MAX_OPENADS;Admob_Ads;USE_ADMOB_PAID_EVENT;USE_ADMOB_OPEN_AD_8_5;USE_APPSFLYER_6_15
     iPhone: USE_REMOTE_CONFIG;USE_FIREBASE;USE_CRASHLYTICS;SHOW_NATIVE_RATE;USE_MAX;USE_MAX_OPENADS;Admob_Ads;USE_ADMOB_PAID_EVENT;USE_ADMOB_OPEN_AD_8_5;USE_APPSFLYER_6_15
   additionalCompilerArguments: {}

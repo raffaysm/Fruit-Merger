@@ -59,10 +59,9 @@ MonoBehaviour:
   isAdaptiveBanner: 0
   showBannerOnIntialization: 1
   shouldHaveBannerBg: 0
-  bannerPosition: 1
-  NativeBannerPos: 1
+  bannerPosition: 7
+  NativeBannerPos: 7
   AdmobInterstitialBackFillToInter: 0
-  currentInterstitialTier: 0
   shouldResetIntersititialTimeOnReward: 0
   MaxInterstitialBackFill: 1
   AdmobRewardedBackFillToReward: 0
@@ -74,7 +73,15 @@ MonoBehaviour:
   mRecRetryAttempt: 0
   interstitialRetryAttempt: 0
   iapInstance: {fileID: 0}
-  adaptersUsed: []
+  adaptersUsed:
+  - BidMachine
+  - DT Exchange
+  - Google Ad Manager
+  - Google AdMob
+  - InMobi
+  - Mintegral
+  - Pangle
+  - Unity Ads
 --- !u!114 &572206330406447245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,28 +151,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lowMemoryLimit: 2048
-  isAdaptiveBanner: 0
-  isBannerAdBeingRequested: 0
-  banner_Position: 0
-  isMrecBannerAdBeingRequested: 0
-  mrec_banner_Position: 4
-  shouldLoadStaticOnInitilization: 1
-  isLoadingAdmobStaticAd: 0
-  staticRetryAttempt: 0
-  shouldLoadIntersititialOnInitilization: 1
-  shouldCallStaticOnFail: 0
-  shouldAdDelay: 0
-  isLoadingAdmobInterstitialAd: 0
-  interstitialRetryAttempt: 0
-  shouldLoadRewardOnInitilization: 1
-  shouldCallRewardedIntersititialOnFail: 0
-  rewardRetryAttempt: 0
-  isRewardedAdAdBeingLoaded: 0
-  shouldLoadRewardIntersititialOnInitilization: 1
-  shouldCallIntersititialOnFail: 0
-  isRewardedInterstitialAdAdBeingLoaded: 0
-  rewardedInterstitialRetryAttempt: 1
-  isShowingIntersitialReward: 0
 --- !u!114 &572206330406447234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,8 +176,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   showShowOpenAdOnOpen: 1
+  skipOpenAdOnFirstSession: 0
   addType: 2
   callStyle: 1
+  postAdCooldownSeconds: 3
 --- !u!114 &6681168496007201752
 MonoBehaviour:
   m_ObjectHideFlags: 0

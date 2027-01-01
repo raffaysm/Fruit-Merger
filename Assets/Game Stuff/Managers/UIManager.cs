@@ -108,18 +108,45 @@ public class UIManager : MonoBehaviour
     {
         if (AdController.instance == null)
         {
-            if (adControllerPrefab != null)
+            if (adControllerPrefab == null)
             {
-                Instantiate(adControllerPrefab);
+                Debug.LogError("[Ads] Ad Controller Prefab is not assigned");
+                return;
             }
-            else
-            {
-                new GameObject("AdController").AddComponent<AdController>();
-            }
+
+            Instantiate(adControllerPrefab);
         }
 
-        AdController.instance.StartAdController();
+        if (AdController.instance == null)
+        {
+            Debug.LogError("[Ads] AdController.instance is still null after Instantiate");
+            return;
+        }
+
+        Debug.Log("[Ads] AdController ready, SDK initialized: " + AdController.instance.isSdkInitialized);
+
+        //if (AdController.instance.isSdkInitialized)
+        //{
+        //    ShowBanner();
+        //}
+        //else
+        //{
+        //    AdController.maxSdkInitializationAddition += ShowBanner;
+        //    AdController.instance.StartAdController();
+        //}
     }
+
+    //private void ShowBanner()
+    //{
+    //    Debug.Log("[Ads] SDK initialized, showing banner");
+    //    AdController.maxSdkInitializationAddition -= ShowBanner;
+    //    AdController.instance.ShowBannerAd(AdController.BannerAdTypes.BANNER);
+    //}
+
+    //private void OnDestroy()
+    //{
+    //    AdController.maxSdkInitializationAddition -= ShowBanner;
+    //}
 
     public void ShowInterstitialAd()
     {
