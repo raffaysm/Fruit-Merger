@@ -6,6 +6,10 @@ using TMPro;
 
 public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
 {
+    [Header("Player Profile")]
+    [SerializeField] private ProfileMenu profileData = null; // ProfileMenu prefab
+    [SerializeField] private Image profileImage = null;
+
     [SerializeField] private Button click = null;
     public TMP_Text scoreText = null;
     public TMP_Text currentLevelText = null;
@@ -16,10 +20,6 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     private bool upgradeMode = false;
     private bool removeMode = false;
 
-    [Header("Player Profile")]
-    [SerializeField] private ProfileMenu profileData = null;
-    [SerializeField] private Image profileImage = null;
-    [SerializeField] private TMP_Text profileName = null;
 
     [Header("Shake")]
     [SerializeField] private float shakeStrength = 4f;
@@ -31,8 +31,12 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
         click.onClick.AddListener(Tap);
         UpdateScore(GameManager.gm.totalScore);
         UpdateLevel(GameManager.gm.currentLevel, GameManager.gm.nextLevel);
+        UpdateAvatar();
     }
-
+    public void UpdateAvatar()
+    {
+        profileImage.sprite = profileData.Selected.sprite;
+    }
     public void OnDrag(PointerEventData e)
     {
         if (StartedOnDropButton(e)) spawner.MoveTo(e.position.x);
@@ -124,11 +128,9 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
             }
         }
     }
-    public void UpdateAvatar()
+    public void Profile()
     {
-        ProfileMenu.Avatar avatar = profileData.Selected;
-        profileImage.sprite = avatar.sprite;
-        if (profileName != null) profileName.text = avatar.name;
+        UIManager.ui.Open(Menu.Profile);
     }
     public void UpgradeFruit()
     {

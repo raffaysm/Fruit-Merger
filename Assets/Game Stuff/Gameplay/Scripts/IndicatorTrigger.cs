@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class IndicatorTrigger : MonoBehaviour
 {
-    [SerializeField] private float delay = 1f;
+    [SerializeField] private float delay = 2.5f;
 
     public GameObject indicator = null;
     private readonly Dictionary<Collider2D, float> enterTimes = new Dictionary<Collider2D, float>();
