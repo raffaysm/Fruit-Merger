@@ -14,7 +14,8 @@ public enum Menu
     Tutorial,
     RemoveAds,
     Pause,
-    LevelComplete
+    LevelComplete,
+    GameOver
 }
 
 public class UIManager : MonoBehaviour

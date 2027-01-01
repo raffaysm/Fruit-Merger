@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Collections;
 using TMPro;
 
 public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
@@ -14,6 +15,10 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     private FruitSpawner spawner = null;
     private bool upgradeMode = false;
     private bool removeMode = false;
+
+    [Header("Shake")]
+    [SerializeField] private float shakeStrength = 4f;
+    private bool isShaking = false;
     void Awake()
     {
         hud = this;
@@ -49,6 +54,32 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     {
         currentLevelText.text = currentLevel.ToString();
         nextLevelText.text = nextLevel.ToString();
+    }
+    public void ShakeFruits()
+    {
+        if (!isShaking) StartCoroutine(Shake());
+    }
+    private IEnumerator Shake()
+    {
+        isShaking = true;
+        float direction = 1f;
+
+        for (int i = 0; i < 6; i++)
+        {
+            foreach (Transform fruit in spawner.SpawnedFruitsParent)
+            {
+                if (fruit.gameObject == spawner.CurrentFruit) continue;
+                if (!fruit.TryGetComponent(out Rigidbody2D rb)) continue;
+
+                Vector2 push = new Vector2(direction, Random.Range(0.2f, 0.8f)) * shakeStrength;
+                rb.AddForce(push * rb.mass, ForceMode2D.Impulse);
+            }
+
+            direction = -direction; // left, right, left...
+            yield return new WaitForSeconds(0.15f);
+        }
+
+        isShaking = false;
     }
 
     #region Opening Menus

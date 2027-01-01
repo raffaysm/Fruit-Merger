@@ -1,13 +1,17 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopMenu : MonoBehaviour
 {
     [SerializeField] public GameObject skinsTab = null;
     [SerializeField] public GameObject powerupsTab = null;
     [SerializeField] public GameObject coinsTab = null;
+
+    [SerializeField] public Button skinsButton = null;
     void Start()
     {
-        skinsTab.SetActive(true);
+        SkinsTab();
+        skinsButton.Select();
     }
 
     public void SkinsTab()

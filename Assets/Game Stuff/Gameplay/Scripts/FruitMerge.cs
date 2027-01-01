@@ -13,7 +13,7 @@ public class FruitMerge : MonoBehaviour
         FruitMerge other = collision.gameObject.GetComponent<FruitMerge>();
 
         if (other == null || other.index != index) return;
-        if (merged || other.merged || index >= GameManager.gm.fruitPrefabs.Length) return;
+        if (merged || other.merged || index >= GameManager.gm.fruitPrefabs.Length - 1) return;
 
         merged = true;
         other.merged = true;

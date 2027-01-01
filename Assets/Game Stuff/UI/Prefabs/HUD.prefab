@@ -1406,7 +1406,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6523972044068423913}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5884294590038078745}
+        m_TargetAssemblyTypeName: HudController, Assembly-CSharp
+        m_MethodName: ShakeFruits
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5907836852683652409
 GameObject:
   m_ObjectHideFlags: 0
@@ -2390,3 +2402,4 @@ MonoBehaviour:
   currentLevelText: {fileID: 2321277637130697724}
   nextLevelText: {fileID: 6563609671309574722}
   scoreFill: {fileID: 5354405785080604297}
+  shakeStrength: 4
