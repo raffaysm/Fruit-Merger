@@ -16,6 +16,11 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
     private bool upgradeMode = false;
     private bool removeMode = false;
 
+    [Header("Player Profile")]
+    [SerializeField] private ProfileMenu profileData = null;
+    [SerializeField] private Image profileImage = null;
+    [SerializeField] private TMP_Text profileName = null;
+
     [Header("Shake")]
     [SerializeField] private float shakeStrength = 4f;
     private bool isShaking = false;
@@ -118,6 +123,12 @@ public class HudController : MonoBehaviour, IDragHandler, IEndDragHandler
                 }
             }
         }
+    }
+    public void UpdateAvatar()
+    {
+        ProfileMenu.Avatar avatar = profileData.Selected;
+        profileImage.sprite = avatar.sprite;
+        if (profileName != null) profileName.text = avatar.name;
     }
     public void UpgradeFruit()
     {

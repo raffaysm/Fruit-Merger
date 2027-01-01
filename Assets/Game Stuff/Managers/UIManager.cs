@@ -11,6 +11,7 @@ public enum Menu
     Multiplayer,
     FruitMart,
     Hud,
+    Profile,
     Tutorial,
     RemoveAds,
     Pause,

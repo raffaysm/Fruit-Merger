@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
         if (HudController.hud != null)
             HudController.hud.UpdateScore(totalScore);
     }
-
+    public void Profile() => UIManager.ui.Open(Menu.Profile);
     public void UpdateLevel()
     {
         currentLevel++;
